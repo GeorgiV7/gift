@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0, user-scalable=yes">
+    <title>Нашите цветни спомени 💐</title>
+    <style>
+        /* ФИКС ЗА СКРОЛИРАНЕ НА ТЕЛЕФОНИ */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch !important;
+            overflow-y: auto !important;
+            position: relative;
+        }
+        
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #0c3b2e 0%, #1a5c48 100%);
+            min-height: 100vh;
+            color: #333;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            touch-action: pan-y;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .container {
+            max-width: 500px;
+            width: 100%;
+            margin: 0 auto;
+            padding-bottom: 20px;
+            flex-shrink: 0;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 3px solid #ff4081;
+            position: relative;
+            width: 100%;
+        }
+        
+        .card::before {
+            content: "💐";
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            font-size: 40px;
+            background: white;
+            border-radius: 50%;
+            padding: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .header {
+            text-align: center;
+            color: #ff4081;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px dashed #ff4081;
+        }
+        
+        .header h1 {
+            font-size: 26px;
+            margin-bottom: 8px;
+            word-wrap: break-word;
+        }
+        
+        .header .subtitle {
+            color: #666;
+            font-size: 16px;
+            font-style: italic;
+        }
+        
+        .message {
+            line-height: 1.7;
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+        
+        .message p {
+            margin-bottom: 15px;
+            text-align: justify;
+            word-wrap: break-word;
+        }
+        
+        .highlight {
+            background: linear-gradient(135deg, #ffeef7 0%, #ffd6e7 100%);
+            border-left: 4px solid #ff4081;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+            font-style: italic;
+            position: relative;
+        }
+        
+        .highlight::before {
+            content: "💖";
+            position: absolute;
+            left: -15px;
+            top: -15px;
+            background: white;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .signature {
+            text-align: center;
+            font-size: 32px;
+            color: #ff4081;
+            font-family: cursive;
+            margin: 30px 0;
+            padding-top: 20px;
+            border-top: 2px solid #ffccd5;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        /* 5 БУТОНА С ЦВЕТЯ */
+        .flowers-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+            width: 100%;
+        }
+        
+        @media (max-width: 400px) {
+            .flowers-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .flower-btn {
+            background: white;
+            border: 3px solid;
+            border-radius: 15px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 160px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            -webkit-appearance: none;
+            appearance: none;
+            touch-action: manipulation;
+        }
+        
+        .flower-btn:active {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        
+        .flower-btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, currentColor, transparent);
+        }
+        
+        .flower-img {
+            width: 75px;
+            height: 75px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            border: 3px solid white;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+            transition: transform 0.3s;
+        }
+        
+        .flower-btn:active .flower-img {
+            transform: rotate(5deg) scale(1.1);
+        }
+        
+        .flower-name {
+            font-size: 17px;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 5px;
+        }
+        
+        .flower-number {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: currentColor;
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        
+        /* ПЕРСОНАЛИЗИРАНИ ЦВЕТОВЕ ЗА ВСЕКИ БУТОН */
+        .flower-1 { border-color: #ff69b4; color: #ff69b4; }
+        .flower-2 { border-color: #1976d2; color: #1976d2; }
+        .flower-3 { border-color: #c62828; color: #c62828; }
+        .flower-4 { border-color: #ff9800; color: #ff9800; }
+        .flower-5 { border-color: #f48fb1; color: #f48fb1; }
+        
+        /* МОДАЛЕН ПРОЗОРЕЦ */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.92);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            animation: modalPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-height: 90vh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            border: 4px solid #ff4081;
+        }
+        
+        @keyframes modalPop {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff4081;
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 1002;
+        }
+        
+        .modal-close:active {
+            transform: rotate(90deg);
+        }
+        
+        .modal-image {
+            max-width: 200px;
+            max-height: 200px;
+            border-radius: 15px;
+            margin: 15px auto;
+            border: 3px solid white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            display: block;
+        }
+        
+        .modal-title {
+            color: #ff4081;
+            font-size: 24px;
+            margin-bottom: 10px;
+            word-wrap: break-word;
+        }
+        
+        .modal-text {
+            font-size: 18px;
+            line-height: 1.6;
+            margin: 15px 0;
+            color: #444;
+            word-wrap: break-word;
+        }
+        
+        .modal-memory {
+            background: rgba(255,255,255,0.8);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-style: italic;
+            border-left: 4px solid #ff4081;
+            word-wrap: break-word;
+        }
+        
+        /* ЦВЕТНИ ТЕМИ ЗА ВСЯКО ЦВЕТЕ - СЪВПАДАТ С БУТОНИТЕ */
+        /* ЦВЕТЕ 1 - РОЗОВО */
+        .modal-color-1 {
+            border-color: #ff69b4 !important;
+        }
+        
+        .modal-color-1 .modal-title {
+            color: #ff69b4 !important;
+        }
+        
+        .modal-color-1 .modal-memory {
+            border-left-color: #ff69b4 !important;
+            background: rgba(255, 105, 180, 0.1) !important;
+        }
+        
+        .modal-color-1 .modal-close {
+            background: #ff69b4 !important;
+        }
+        
+        /* ЦВЕТЕ 2 - СИНЬО */
+        .modal-color-2 {
+            border-color: #1976d2 !important;
+        }
+        
+        .modal-color-2 .modal-title {
+            color: #1976d2 !important;
+        }
+        
+        .modal-color-2 .modal-memory {
+            border-left-color: #1976d2 !important;
+            background: rgba(25, 118, 210, 0.1) !important;
+        }
+        
+        .modal-color-2 .modal-close {
+            background: #1976d2 !important;
+        }
+        
+        /* ЦВЕТЕ 3 - ЧЕРВЕНО */
+        .modal-color-3 {
+            border-color: #c62828 !important;
+        }
+        
+        .modal-color-3 .modal-title {
+            color: #c62828 !important;
+        }
+        
+        .modal-color-3 .modal-memory {
+            border-left-color: #c62828 !important;
+            background: rgba(198, 40, 40, 0.1) !important;
+        }
+        
+        .modal-color-3 .modal-close {
+            background: #c62828 !important;
+        }
+        
+        /* ЦВЕТЕ 4 - ОРАНЖЕВО */
+        .modal-color-4 {
+            border-color: #ff9800 !important;
+        }
+        
+        .modal-color-4 .modal-title {
+            color: #ff9800 !important;
+        }
+        
+        .modal-color-4 .modal-memory {
+            border-left-color: #ff9800 !important;
+            background: rgba(255, 152, 0, 0.1) !important;
+        }
+        
+        .modal-color-4 .modal-close {
+            background: #ff9800 !important;
+        }
+        
+        /* ЦВЕТЕ 5 - РОЗОВО-БЯЛО */
+        .modal-color-5 {
+            border-color: #f48fb1 !important;
+        }
+        
+        .modal-color-5 .modal-title {
+            color: #f48fb1 !important;
+        }
+        
+        .modal-color-5 .modal-memory {
+            border-left-color: #f48fb1 !important;
+            background: rgba(244, 143, 177, 0.1) !important;
+        }
+        
+        .modal-color-5 .modal-close {
+            background: #f48fb1 !important;
+        }
+        
+        /* СЪРЧИЦА */
+        .heart {
+            position: fixed;
+            font-size: 24px;
+            pointer-events: none;
+            z-index: 1001;
+            animation: heartFloat 1.5s ease-out forwards;
+            filter: drop-shadow(0 0 2px rgba(255,0,0,0.3));
+        }
+        
+        @keyframes heartFloat {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-120px) scale(1.3) rotate(15deg);
+            }
+        }
+        
+        /* СНЕЖИНКИ */
+        .snowflake {
+            position: fixed;
+            color: rgba(255,255,255,0.7);
+            font-size: 18px;
+            animation: fall linear infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+        
+        .hint {
+            text-align: center;
+            color: rgba(255,255,255,0.8);
+            font-size: 14px;
+            margin-top: 15px;
+            padding: 10px;
+            animation: hintPulse 3s infinite;
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        @keyframes hintPulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+        
+        /* ФИКС ЗА IOS */
+        @supports (-webkit-touch-callout: none) {
+            body {
+                height: -webkit-fill-available;
+            }
+            
+            .container {
+                min-height: -webkit-fill-available;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Снежинки -->
+    <div id="snow"></div>
+    
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <h1>Нашите цветни спомени</h1>
+                <div class="subtitle">Коледа 2025 | За Рали малкото фъстъче ❤️</div>
+            </div>
+            
+            <div class="message">
+                <p><strong>Скъпо Фъстъче,</strong></p>
+                
+                <p>Тази година искам да ти кажа нещо много важно: <strong>ти си най-хубавият ми подарък някога</strong>. Твоята любов е светлината, която осветява всеки мой ден и топлината, която ме грее през зимата.</p>
+                
+                <div class="highlight">
+                    💝 Твоята усмивка е по-ценна от всички коледни подаръци, а любовта ти е най-голямото благословиние, което съм получил през годината. 💝
+                </div>
+                
+                <p>Тези 5 цветя са повече от просто растения. Те са карти от нашата любовна история, всяка с особено значение и спомен, който държим в сърцата си.</p>
+                
+                <p>Този коледен подарък е начин да ти припомня колко специална си за мен и колко красива е нашата история.</p>
+            </div>
+            
+            <!-- 5 БУТОНА С ЦВЕТЯ -->
+            <div class="flowers-grid">
+                <!-- Цвете 1: Розова роза -->
+                <button class="flower-btn flower-1" onclick="showFlower(1)">
+                    <span class="flower-number">1</span>
+                    <img src="https://i.imgur.com/muE2beI.jpeg" 
+                         alt="Розови рози" 
+                         class="flower-img"
+                         onerror="showEmoji(this, '🩷')">
+                    <div class="flower-name">Розова Роза</div>
+                </button>
+                
+                <!-- Цвете 2: Синя роза -->
+                <button class="flower-btn flower-2" onclick="showFlower(2)">
+                    <span class="flower-number">2</span>
+                    <img src="https://i.imgur.com/14BgBr8.jpeg" 
+                         alt="Син Букет" 
+                         class="flower-img"
+                         onerror="showEmoji(this, '💙')">
+                    <div class="flower-name">Син Букет</div>
+                </button>
+                
+                <!-- Цвете 3: Червена роза -->
+                <button class="flower-btn flower-3" onclick="showFlower(3)">
+                    <span class="flower-number">3</span>
+                    <img src="https://i.imgur.com/53CohU5.jpeg" 
+                         alt="Червена роза" 
+                         class="flower-img"
+                         onerror="showEmoji(this, '🌹')">
+                    <div class="flower-name">Червена Роза</div>
+                </button>
+                
+                <!-- Цвете 4: Оранжева роза -->
+                <button class="flower-btn flower-4" onclick="showFlower(4)">
+                    <span class="flower-number">4</span>
+                    <img src="https://i.imgur.com/sQrVSmT.jpeg" 
+                         alt="Оранжева роза" 
+                         class="flower-img"
+                         onerror="showEmoji(this, '🧡')">
+                    <div class="flower-name">Оранжева Роза</div>
+                </button>
+                
+                <!-- Цвете 5: Букет -->
+                <button class="flower-btn flower-5" onclick="showFlower(5)">
+                    <span class="flower-number">5</span>
+                    <img src="https://i.imgur.com/S8rXJdS.jpeg" 
+                         alt="Букет" 
+                         class="flower-img"
+                         onerror="showEmoji(this, '💐')">
+                    <div class="flower-name">Бяло и Розово</div>
+                </button>
+            </div>
+            
+            <div class="signature">
+                С любов, Гоги
+            </div>
+        </div>
+    </div>
+    
+    <!-- МОДАЛЕН ПРОЗОРЕЦ -->
+    <div id="flowerModal" class="modal" onclick="closeModal()">
+        <div class="modal-content" id="modalContent" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <h2 id="modalTitle" class="modal-title"></h2>
+            <img id="modalImage" src="" alt="" class="modal-image">
+            <div id="modalText" class="modal-text"></div>
+            <div id="modalMemory" class="modal-memory"></div>
+        </div>
+    </div>
+    
+    <div class="hint">
+        💖 Докосни навсякъде за сърчица!
+    </div>
+
+    <script>
+        // ДАННИ ЗА ВАШИТЕ ЦВЕТЯ С ПЕРСОНАЛИЗИРАНИ ИСТОРИИ
+        const flowers = {
+            1: {
+                title: "🩷 Розовата Роза - Началото",
+                image: "https://i.imgur.com/muE2beI.jpeg",
+                emoji: "🩷",
+                message: "Първите ни рози. С тях започна всичко. Подарих ти ги, когато най-много се нуждаеше от усмивка, защото майка ти беше болна и ти беше притеснена. Не ме интересуваше нищо друго освен да те видя и да те зарадвам.",
+                memory: "Тогава още не бяхме заедно, дори не бяхме се целунали, но вече знаех, че искам да бъда там за теб във всеки един момент.",
+                modalClass: "modal-color-1"
+            },
+            2: {
+                title: "💙Сини Букет - Липсата",
+                image: "https://i.imgur.com/14BgBr8.jpeg",
+                emoji: "💙",
+                message: "След дългите 2 седмици, в които не се видяхме, защото бяхме на отделни морета. Още докато бях на плажа, мислех как ще ти го подаря веднага щом те видя. Липсваше ми неимоверно много.",
+                memory: "Помня как сърцето ми биеше по-бързо, докато чаках да те видя отново. Този момент на събиране след раздяла беше магичен.",
+                modalClass: "modal-color-2"
+            },
+            3: {
+                title: "🌹 Червената Роза - Обещанието",
+                image: "https://i.imgur.com/53CohU5.jpeg",
+                emoji: "🌹",
+                message: "Тази червена роза дойде заедно с подаръка, който носех най-много любов, малкото стъклено бурканче във форма на сърце с 44 късметчета. Всяко едно от тях написано с любов.",
+                memory: "Всяко късметче в това сърце представлява едно пожелание за моето най-ценно момиче.",
+                modalClass: "modal-color-3"
+            },
+            4: {
+                title: "🧡 Оранжевата Роза - 5 Месеца Щастие",
+                image: "https://i.imgur.com/sQrVSmT.jpeg",
+                emoji: "🧡",
+                message: "За нашите първи 5 месеца истинско щастие. 5 месеца, в които разбрах, че съм намерил човека, с когото искам да споделям всичко. 5 месеца усмивки, обич и невероятни моменти.",
+                memory: "Всеки ден от тези 5 месеца ми напомня какъв късметлия съм, че те имам до мен. Ти си най-доброто, което ми се е случвало.",
+                modalClass: "modal-color-4"
+            },
+            5: {
+                title: "💐 Бяло и Розово - Нашите 6 Месеца",
+                image: "https://i.imgur.com/S8rXJdS.jpeg",
+                emoji: "💐",
+                message: "Букетът, който съчетава бялото и розовото - цветовете на нашата любов. Ти каза, че за теб нашата любов е бяла - чиста и искрена. За мен е розова - комбинация от бяло и червено. Заедно създаваме перфектната хармония.",
+                memory: "Играта, в която разбрахме какъв цвят е нашата любов, беше магична. 6 месеца заедно и всеки ден откривам нови причини да те обичам още повече.",
+                modalClass: "modal-color-5"
+            }
+        };
+        
+        // ИНИЦИАЛИЗАЦИЯ
+        document.addEventListener('DOMContentLoaded', function() {
+            createSnowflakes();
+            setupHearts();
+            testImages();
+            enableScroll();
+        });
+        
+        // ВАЖНО: Функция за активиране на скролирането
+        function enableScroll() {
+            document.body.style.overflow = 'auto';
+            document.body.style.webkitOverflowScrolling = 'touch';
+            document.documentElement.style.overflow = 'auto';
+            document.documentElement.style.webkitOverflowScrolling = 'touch';
+            
+            document.body.style.position = 'relative';
+            document.body.style.height = 'auto';
+            document.body.style.maxHeight = 'none';
+            
+            console.log('Скролирането е активирано');
+        }
+        
+        // СЪЗДАВАНЕ НА СНЕЖИНКИ
+        function createSnowflakes() {
+            const container = document.getElementById('snow');
+            const snowflakes = ['❄', '❅', '❆', '✦', '✧','❤️','🩷'];
+            
+            for (let i = 0; i < 25; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.innerHTML = snowflakes[Math.floor(Math.random() * snowflakes.length)];
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.fontSize = (Math.random() * 20 + 12) + 'px';
+                flake.style.opacity = Math.random() * 0.6 + 0.3;
+                flake.style.animationDuration = (Math.random() * 8 + 4) + 's';
+                flake.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(flake);
+            }
+        }
+        
+        // ТЕСТ НА СНИМКИТЕ
+        function testImages() {
+            console.log('Тестване на цветята...');
+            Object.values(flowers).forEach((flower, i) => {
+                const img = new Image();
+                img.onload = () => console.log(`✅ Цвете ${i+1}: ${flower.title} - Заредено`);
+                img.onerror = () => console.log(`⚠️ Цвете ${i+1}: ${flower.title} - Показвам емотикон`);
+                img.src = flower.image;
+            });
+        }
+        
+        // ПОКАЗВАНЕ НА ЕМОТИКОН ПРИ ГРЕШКА
+        function showEmoji(imgElement, emoji) {
+            imgElement.style.display = 'none';
+            const emojiDiv = document.createElement('div');
+            emojiDiv.style.fontSize = '48px';
+            emojiDiv.style.marginBottom = '10px';
+            emojiDiv.innerHTML = emoji;
+            imgElement.parentNode.insertBefore(emojiDiv, imgElement.nextSibling);
+        }
+        
+        // СЪРЧИЦА СИСТЕМА
+        function setupHearts() {
+            document.addEventListener('click', function(e) {
+                createHeart(e.clientX, e.clientY);
+            });
+            
+            document.addEventListener('touchstart', function(e) {
+                if (e.target.tagName === 'BUTTON' || e.target.closest('button')) {
+                    return;
+                }
+                const touch = e.touches[0];
+                createHeart(touch.clientX, touch.clientY);
+            }, { passive: true });
+        }
+        
+        function createHeart(x, y) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+            
+            const colors = ['#ff4081', '#ff69b4', '#e91e63', '#c2185b', '#ff5252'];
+            heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+            
+            const size = Math.random() * 25 + 20;
+            heart.style.fontSize = size + 'px';
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                if (heart.parentNode) {
+                    heart.remove();
+                }
+            }, 1500);
+            
+            if (navigator.vibrate) {
+                navigator.vibrate(20);
+            }
+        }
+        
+        // ПОКАЗВАНЕ НА ЦВЕТЕ
+        function showFlower(id) {
+            const flower = flowers[id];
+            if (!flower) return;
+            
+            document.getElementById('modalTitle').textContent = flower.title;
+            document.getElementById('modalImage').src = flower.image;
+            document.getElementById('modalText').textContent = flower.message;
+            document.getElementById('modalMemory').innerHTML = `<strong>📖 Нашият спомен:</strong><br>"${flower.memory}"`;
+            
+            const modalContent = document.getElementById('modalContent');
+            
+            // ПРЕМАХВАНЕ НА ВСИЧКИ СТАРИ ЦВЕТНИ КЛАСОВЕ
+            modalContent.classList.remove(
+                'modal-color-1',
+                'modal-color-2', 
+                'modal-color-3', 
+                'modal-color-4', 
+                'modal-color-5'
+            );
+            
+            // ДОБАВЯНЕ НА ПРАВИЛНИЯ ЦВЕТЕН КЛАС
+            modalContent.classList.add(flower.modalClass);
+            
+            document.getElementById('flowerModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            
+            for (let i = 0; i < 7; i++) {
+                setTimeout(() => {
+                    const x = window.innerWidth / 2 + (Math.random() * 150 - 75);
+                    const y = window.innerHeight / 2 + (Math.random() * 150 - 75);
+                    createHeart(x, y);
+                }, i * 150);
+            }
+            
+            if (navigator.vibrate) {
+                navigator.vibrate([100, 50, 100]);
+            }
+        }
+        
+        // ЗАТВАРЯНЕ НА МОДАЛЕН
+        function closeModal() {
+            document.getElementById('flowerModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+            enableScroll();
+            
+            if (navigator.vibrate) {
+                navigator.vibrate(30);
+            }
+        }
+        
+        // ФИКС ЗА МОДАЛНИЯ ПРОЗОРЕЦ ДА НЕ СКРОЛИРА
+        document.getElementById('flowerModal').addEventListener('touchmove', function(e) {
+            if (e.target.closest('.modal-content')) {
+                e.stopPropagation();
+            }
+        }, { passive: false });
+        
+        // ЗАБРАНА ЗА ПИНЧ-ЗУУМ
+        document.addEventListener('gesturestart', function(e) {
+            e.preventDefault();
+        });
+    </script>
+</body>
+</html>
